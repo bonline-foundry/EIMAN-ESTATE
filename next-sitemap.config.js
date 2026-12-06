@@ -10,4 +10,5 @@ module.exports = {
   changefreq: "monthly",
   priority: 0.7,
   sitemapSize: 5000,
+  exclude: ["/icon.png", "/apple-icon.png"],
 };
