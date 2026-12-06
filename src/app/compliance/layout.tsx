@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compliance | Velora — Eiman Estates",
+  title: "Compliance",
   description:
     "Velora Inani complies with BNBC 2020, the Building Construction Act, the Real Estate Development and Management Act, and all applicable laws of Bangladesh.",
   openGraph: {
-    title: "Compliance | Velora — Eiman Estates",
+    title: "Compliance | Eiman Estates Ltd.",
     description:
       "Velora Inani complies with BNBC 2020, the Building Construction Act, the Real Estate Development and Management Act, and all applicable laws of Bangladesh.",
     url: "https://velora.eimanestates.com/compliance",
-    siteName: "Velora — Eiman Estates",
+    siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",
   },

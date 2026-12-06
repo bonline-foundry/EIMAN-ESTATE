@@ -28,11 +28,11 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Velora — Eiman Estates",
-    template: "%s | Velora — Eiman Estates",
+    default: "Eiman Estates Ltd.",
+    template: "%s | Eiman Estates Ltd.",
   },
   description:
-    "Velora Inani — a first-of-its-kind Lifestyle Hotel on Marine Drive, Inani, Cox's Bazar. Own a hotel unit. Earn returns. Backed by Eiman Estates.",
+    "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
   keywords: [
     "Velora Inani",
     "Velora Emporio",
@@ -44,19 +44,19 @@ export const metadata: Metadata = {
   ],
   metadataBase: new URL(process.env.SITE_URL || "https://velora.eimanestates.com"),
   openGraph: {
-    title: "Velora — Eiman Estates",
+    title: "Eiman Estates Ltd.",
     description:
-      "Velora Inani — a first-of-its-kind Lifestyle Hotel on Marine Drive, Inani, Cox's Bazar. Own a hotel unit. Earn returns. Backed by Eiman Estates.",
+      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
     url: "https://velora.eimanestates.com",
-    siteName: "Velora — Eiman Estates",
+    siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velora — Eiman Estates",
+    title: "Eiman Estates Ltd.",
     description:
-      "Velora Inani — a first-of-its-kind Lifestyle Hotel on Marine Drive, Inani, Cox's Bazar.",
+      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
   },
 };
 
