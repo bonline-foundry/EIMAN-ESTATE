@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "Collaboration | Eiman Estates Ltd.",
     description:
       "Velora Inani is designed by HuaDu Architecture & Urban Design (HDD), a Shanghai-based firm with a first-rate qualification from China's State Construction Ministry and projects across three continents.",
-    url: "https://velora.eimanestates.com/collaboration",
+    url: "https://www.eimanestates.com/collaboration",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

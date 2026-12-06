@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "Compliance | Eiman Estates Ltd.",
     description:
       "Velora Inani complies with BNBC 2020, the Building Construction Act, the Real Estate Development and Management Act, and all applicable laws of Bangladesh.",
-    url: "https://velora.eimanestates.com/compliance",
+    url: "https://www.eimanestates.com/compliance",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

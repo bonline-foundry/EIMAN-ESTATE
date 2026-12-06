@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "Our People | Eiman Estates Ltd.",
     description:
       "Eiman Estates is governed by industry dignitaries whose collective experience and judgement guide every investment partnership.",
-    url: "https://velora.eimanestates.com/people",
+    url: "https://www.eimanestates.com/people",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

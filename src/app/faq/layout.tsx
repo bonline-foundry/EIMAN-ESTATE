@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "FAQ | Eiman Estates Ltd.",
     description:
       "Answers to common questions about unit ownership, legal deed registration, profit sharing, personal use, transfers, and the equity model at Velora Inani.",
-    url: "https://velora.eimanestates.com/faq",
+    url: "https://www.eimanestates.com/faq",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

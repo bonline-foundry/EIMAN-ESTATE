@@ -42,12 +42,12 @@ export const metadata: Metadata = {
     "lifestyle hotel Bangladesh",
     "hotel unit ownership",
   ],
-  metadataBase: new URL(process.env.SITE_URL || "https://velora.eimanestates.com"),
+  metadataBase: new URL(process.env.SITE_URL || "https://www.eimanestates.com"),
   openGraph: {
     title: "Eiman Estates Ltd.",
     description:
       "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
-    url: "https://velora.eimanestates.com",
+    url: "https://www.eimanestates.com",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

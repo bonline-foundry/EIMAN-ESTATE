@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "Brochure | Eiman Estates Ltd.",
     description:
       "Browse the Velora Inani brochure — Cox's Bazar's first premium lifestyle hotel by Eiman Estates. Flip through every page or download the PDF.",
-    url: "https://velora.eimanestates.com/brochure",
+    url: "https://www.eimanestates.com/brochure",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",

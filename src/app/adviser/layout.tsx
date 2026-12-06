@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: "Honourable Adviser | Eiman Estates Ltd.",
     description:
       "Prof. Dr. M Shamim Z Bosunia — former Dean of Civil Engineering at BUET, President of BACE, and structural expert behind the Padma Bridge and Karnaphuli Tunnel.",
-    url: "https://velora.eimanestates.com/adviser",
+    url: "https://www.eimanestates.com/adviser",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
     type: "website",
