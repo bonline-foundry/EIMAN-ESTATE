@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Eiman Estates Ltd.",
   },
   description:
-    "Eiman Estates Limited is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices. We aspire to bring a more responsible approach to the industry.",
+    "Eiman Estates Ltd. is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices.",
   keywords: [
     "Velora Inani",
     "Velora Emporio",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Eiman Estates Ltd.",
     description:
-      "Eiman Estates Limited is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices. We aspire to bring a more responsible approach to the industry.",
+      "Eiman Estates Ltd. is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices.",
     url: "https://www.eimanestates.com",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eiman Estates Ltd.",
     description:
-      "Eiman Estates Limited is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices. We aspire to bring a more responsible approach to the industry.",
+      "Eiman Estates Ltd. is founded on a simple yet powerful belief: real estate development should be built on fairness, integrity and ethical business practices.",
   },
 };
 
