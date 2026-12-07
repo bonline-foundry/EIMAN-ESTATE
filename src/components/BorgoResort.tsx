@@ -132,8 +132,7 @@ export default function BorgoResort() {
       >
         Welcome to Velora Inani, the first of its kind &lsquo;Lifestyle Hotel&rsquo;
         <br />
-        in Cox&rsquo;s Bazar with world-class features and amenities for International &amp; Local tourists.
-
+        in Cox&rsquo;s Bazar with world-class features and amenities for International &amp; Local tourists.{" "}
         {/* data-nosnippet: keep this sentence out of Google search snippets */}
         <span data-nosnippet>
           Designed by HuaDu Architecture &amp; Urban Design,
