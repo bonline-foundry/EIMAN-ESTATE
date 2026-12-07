@@ -134,9 +134,12 @@ export default function BorgoResort() {
         <br />
         in Cox&rsquo;s Bazar with world-class features and amenities for International &amp; Local tourists.
 
-        Designed by HuaDu Architecture &amp; Urban Design,
-        <br />
-        a Shanghai-based architecture firm that operates across three continents and holds a first-rate qualification from  China&rsquo;s <br />State Construction Ministry.
+        {/* data-nosnippet: keep this sentence out of Google search snippets */}
+        <span data-nosnippet>
+          Designed by HuaDu Architecture &amp; Urban Design,
+          <br />
+          a Shanghai-based architecture firm that operates across three continents and holds a first-rate qualification from  China&rsquo;s <br />State Construction Ministry.
+        </span>
       </motion.p>
 
       {/* CTA BUTTON */}

@@ -115,10 +115,14 @@ export default function FoodExperience() {
             <p className="mt-10 sm:mt-14 lg:mt-16 max-w-[540px] text-center font-serif text-base leading-relaxed text-dark-text font-light">
               Welcome to Velora Emporio, the first of its kind &apos;Lifestyle Hotel&apos;
               in Cox&apos;s Bazar with world-class features and amenities for International &amp;
-              Local tourists. Designed by HuaDu Architecture &amp; Urban Design,
-              a Shanghai-based architecture firm that operates across three continents
-              and holds a first-rate qualification from China&apos;s
-              State Construction Ministry.
+              Local tourists.{" "}
+              {/* data-nosnippet: keep this sentence out of Google search snippets */}
+              <span data-nosnippet>
+                Designed by HuaDu Architecture &amp; Urban Design,
+                a Shanghai-based architecture firm that operates across three continents
+                and holds a first-rate qualification from China&apos;s
+                State Construction Ministry.
+              </span>
             </p>
 
 

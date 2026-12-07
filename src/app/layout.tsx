@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Eiman Estates Ltd.",
   },
   description:
-    "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
+    "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency, developing Velora Inani, a lifestyle hotel in Cox's Bazar, Bangladesh.",
   keywords: [
     "Velora Inani",
     "Velora Emporio",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Eiman Estates Ltd.",
     description:
-      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
+      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency, developing Velora Inani, a lifestyle hotel in Cox's Bazar, Bangladesh.",
     url: "https://www.eimanestates.com",
     siteName: "Eiman Estates Ltd.",
     locale: "en_US",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eiman Estates Ltd.",
     description:
-      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency.",
+      "Welcome to Eiman Estates Ltd. A real estate company built on integrity, ethics and transparency, developing Velora Inani, a lifestyle hotel in Cox's Bazar, Bangladesh.",
   },
 };
 
