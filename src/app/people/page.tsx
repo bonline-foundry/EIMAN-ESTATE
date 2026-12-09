@@ -139,7 +139,8 @@ function WideStage({ reduce }: { reduce: boolean | null }) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, ease: EASE }}
         >
-          <Image src={PHOTO} alt={PHOTO_ALT} fill sizes="(min-aspect-ratio: 5/4) 165vh, 100vw" className="object-cover" />
+          {/* fetchPriority boosts the visible (LCP) image; the hidden layout's lazy image never loads. */}
+          <Image src={PHOTO} alt={PHOTO_ALT} fill fetchPriority="high" sizes="(min-aspect-ratio: 5/4) 165vh, 100vw" className="object-cover" />
           {/* Soften the photo's left/right edges into the stage colour when margins show. */}
           <div
             aria-hidden
@@ -257,7 +258,7 @@ function FrameStage({ reduce }: { reduce: boolean | null }) {
             transform: `translate(-${GROUP.cx * 100}%, -${GROUP.cy * 100}%)`,
           }}
         >
-          <Image src={PHOTO} alt={PHOTO_ALT} fill sizes="(max-width: 600px) 340vw, 200vw" className="object-cover" />
+          <Image src={PHOTO} alt={PHOTO_ALT} fill fetchPriority="high" sizes="(max-width: 900px) 340vw, 200vw" className="object-cover" />
           {/* Fade only the photo's own outer edges (empty floor and backdrop, never the people),
               so no seam shows where the photo ends on narrow phones. */}
           <div
