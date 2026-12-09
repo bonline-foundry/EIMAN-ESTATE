@@ -40,8 +40,9 @@ export function BackToHomeLink({ className = "" }: { className?: string }) {
   );
 }
 
-// Pages that place the link themselves (the brochure pairs it with Download).
-const OWN_LINK = new Set(["/", "/brochure"]);
+// Pages that place the link themselves (the brochure pairs it with Download;
+// People overlays it in white on its full-bleed dark stage).
+const OWN_LINK = new Set(["/", "/brochure", "/people"]);
 
 /**
  * Sits just under the fixed header on every inner page, aligned with the

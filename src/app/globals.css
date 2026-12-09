@@ -37,6 +37,8 @@
   /* Black */
   --brochure-stage: #EEEAE4;
   /* Brochure viewer stage (warm grey behind the book) */
+  --people-stage: #010101;
+  /* People page: matches the studio photo's vignette so edges blend */
 
   --background: var(--cream);
   --foreground: var(--dark-green);
@@ -55,6 +57,7 @@
   --color-dark-text: var(--dark-text);
   --color-secondary-background: var(--secondary-background);
   --color-brochure-stage: var(--brochure-stage);
+  --color-people-stage: var(--people-stage);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -62,6 +65,10 @@
   --font-serif: "Metropolis", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
+
+/* People page: wide, tall-enough screens get the photo-registered stage; every other
+   shape (phones, portrait tablets, short windows) gets the stacked one-frame layout. */
+@custom-variant wide-stage (@media (min-aspect-ratio: 5/4) and (min-width: 900px) and (min-height: 560px));
 
 * {
   box-sizing: border-box;
