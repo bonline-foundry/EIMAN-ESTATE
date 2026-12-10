@@ -5,10 +5,13 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 8_000 },
   fullyParallel: false,
+  // Production runs check timing budgets: one worker keeps CPU contention out of them.
+  workers: process.env.BASE_URL ? 1 : undefined,
   retries: 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:3001",
+    // Set BASE_URL to test a production server (`next start`) instead of dev.
+    baseURL: process.env.BASE_URL ?? "http://localhost:3001",
     trace: "on-first-retry",
     video: "on",
   },
@@ -19,7 +22,7 @@ export default defineConfig({
     },
   ],
   // Start Next.js dev server automatically
-  webServer: {
+  webServer: process.env.BASE_URL ? undefined : {
     command: "npm run dev -- -p 3001",
     url: "http://localhost:3001",
     reuseExistingServer: true,

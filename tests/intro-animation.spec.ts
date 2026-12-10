@@ -23,17 +23,15 @@ test.describe("Intro animation flow", () => {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01-overlay-visible.png") });
   });
 
-  test("blur backdrop present during idle state", async ({ page }) => {
+  test("black backdrop present during idle state", async ({ page }) => {
     await page.goto("/");
 
-    // The blur div has inline style backdropFilter
-    const blurLayer = page.locator("div.fixed.z-50.inset-0 > .absolute").first();
-    await expect(blurLayer).toBeVisible({ timeout: 2_000 });
+    // The overlay's backdrop is a solid black layer (inline backgroundColor)
+    const backdrop = page.locator("div.fixed.z-50.inset-0 > .absolute").first();
+    await expect(backdrop).toBeVisible({ timeout: 2_000 });
 
-    const backdropFilter = await blurLayer.evaluate(
-      (el) => (el as HTMLElement).style.backdropFilter
-    );
-    expect(backdropFilter).toContain("blur");
+    const bg = await backdrop.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(bg).toBe("rgb(0, 0, 0)");
 
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "02-blur-backdrop.png") });
   });
@@ -96,10 +94,10 @@ test.describe("Intro animation flow", () => {
       timeout: INTRO_TOTAL_MS,
     });
 
-    // OWN / WHAT / MATTERS text should be visible
-    await expect(page.getByText("OWN", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
-    await expect(page.getByText("WHAT", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
-    await expect(page.getByText("MATTERS", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
+    // "Own What Matters." headline should be visible
+    await expect(page.getByText("Own", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
+    await expect(page.getByText("What", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
+    await expect(page.getByText("Matters.", { exact: true }).first()).toBeVisible({ timeout: 3_000 });
 
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "07-hero-text-visible.png") });
   });

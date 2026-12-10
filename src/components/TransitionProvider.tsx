@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo, ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -18,39 +18,71 @@ export function useTransition() {
   return context;
 }
 
+const EASE_DOOR = [0.85, 0, 0.15, 1] as const;
+const COVER_DURATION = 1.0; // seconds, each layer's slide-in
+const TOP_DELAY = 0.1; // seconds, top layer starts after the bottom one
+const EXIT_DURATION = 0.55; // seconds, fade-out once the new page is in
+// Whole page change ≈ cover (1.1s) + route render + fade (0.6s) ≈ 1.8s.
+/** Time until both layers fully cover the screen; the route change starts then. */
+const COVER_MS = Math.round((COVER_DURATION + TOP_DELAY) * 1000);
+/** If the new page has not mounted by then, drop the overlay so the site is never locked. */
+const FAILSAFE_MS = 4000;
+
 export default function TransitionProvider({ children }: { children: ReactNode }) {
   const [isAnimating, setIsAnimating] = useState(false);
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const pathname = usePathname();
   const lastPathname = useRef(pathname);
+  const busy = useRef(false);
+  /** True once the route change for the current transition has been requested. */
+  const pushed = useRef(false);
+  const coverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const failsafeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  // When pathname changes, if we are animating, it means the new page has mounted!
-  // We can now safely end the transition to trigger the fade-out exit.
+  const finish = useCallback(() => {
+    clearTimeout(coverTimer.current);
+    clearTimeout(failsafeTimer.current);
+    busy.current = false;
+    pushed.current = false;
+    setIsAnimating(false);
+  }, []);
+
+  // The new page has mounted: start the fade-out.
+  // A pathname change before our push is a different navigation landing late
+  // (for example one the failsafe gave up on): keep going to the clicked page.
+  // A redirect back to the current path never changes pathname; the failsafe covers it.
   useEffect(() => {
     if (pathname !== lastPathname.current) {
-      if (isAnimating) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setIsAnimating(false);
-      }
       lastPathname.current = pathname;
+      if (busy.current && pushed.current) finish();
     }
-  }, [pathname, isAnimating]);
+  }, [pathname, finish]);
 
+  useEffect(
+    () => () => {
+      clearTimeout(coverTimer.current);
+      clearTimeout(failsafeTimer.current);
+    },
+    []
+  );
 
-
-  const startTransition = (callback: () => void, dir: "forward" | "backward" = "forward") => {
+  const startTransition = useCallback((callback: () => void, dir: "forward" | "backward" = "forward") => {
+    // Ignore repeat clicks while a transition is running.
+    if (busy.current) return;
+    busy.current = true;
     setDirection(dir);
     setIsAnimating(true);
-    // Wait for the slide-in animation to complete (1.4s duration + 0.25s max delay = 1.65s)
-    setTimeout(() => {
-      callback(); // This will trigger the route change.
-      // We DO NOT set isAnimating(false) here with a timer anymore. 
-      // The useEffect above will handle it exactly when the new page mounts.
-    }, 1650);
-  };
+    coverTimer.current = setTimeout(() => {
+      pushed.current = true;
+      callback(); // triggers the route change once the screen is covered
+      failsafeTimer.current = setTimeout(finish, FAILSAFE_MS);
+    }, COVER_MS);
+  }, [finish]);
+
+  const value = useMemo(() => ({ startTransition }), [startTransition]);
 
   return (
-    <TransitionContext.Provider value={{ startTransition }}>
+    <TransitionContext.Provider value={value}>
       {children}
       <AnimatePresence>
         {isAnimating && (
@@ -58,32 +90,34 @@ export default function TransitionProvider({ children }: { children: ReactNode }
             {/* BOTTOM LAYER */}
             <motion.div
               key="slide-door-bottom"
+              data-testid="page-transition"
               initial={{ x: direction === "forward" ? "-100%" : "100%", opacity: 1 }}
-              animate={{ 
-                x: "0%", 
+              animate={{
+                x: "0%",
                 opacity: 1,
-                transition: { duration: 1.4, ease: [0.85, 0, 0.15, 1], delay: 0 } 
+                transition: { duration: COVER_DURATION, ease: EASE_DOOR, delay: 0 },
               }}
-              exit={{ 
-                opacity: 0, 
-                transition: { duration: 0.8, ease: "easeInOut", delay: 0.1 } 
+              exit={{
+                opacity: 0,
+                transition: { duration: EXIT_DURATION, ease: "easeInOut", delay: 0.05 },
               }}
               className="fixed inset-0 z-[9998] pointer-events-none"
               style={{ backgroundColor: "#F5F1E9" }}
             />
-            
+
             {/* TOP LAYER */}
             <motion.div
               key="slide-door-top"
+              data-testid="page-transition"
               initial={{ x: direction === "forward" ? "-100%" : "100%", opacity: 1 }}
-              animate={{ 
-                x: "0%", 
+              animate={{
+                x: "0%",
                 opacity: 1,
-                transition: { duration: 1.4, ease: [0.85, 0, 0.15, 1], delay: 0.25 } 
+                transition: { duration: COVER_DURATION, ease: EASE_DOOR, delay: TOP_DELAY },
               }}
-              exit={{ 
-                opacity: 0, 
-                transition: { duration: 0.8, ease: "easeInOut", delay: 0 } 
+              exit={{
+                opacity: 0,
+                transition: { duration: EXIT_DURATION + 0.05, ease: "easeInOut", delay: 0 },
               }}
               className="fixed inset-0 z-[9999] pointer-events-none"
               style={{ backgroundColor: "#01563f" }}

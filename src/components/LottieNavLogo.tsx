@@ -22,7 +22,7 @@ export default function LottieNavLogo({ className = "", autoplay = false, onComp
     if (!containerRef.current) return;
     let destroyed = false;
     let fallback: NodeJS.Timeout;
-    let anim: any;
+    let anim: import("lottie-web").AnimationItem | undefined;
 
     // If the animation never loads (import fails, json 404s, decode error), the
     // intro must NOT hang — fire onComplete so the parent still advances and the
@@ -35,7 +35,7 @@ export default function LottieNavLogo({ className = "", autoplay = false, onComp
       .then((mod) => {
         if (destroyed || !containerRef.current) return;
 
-        anim = mod.default.loadAnimation({
+        const a = mod.default.loadAnimation({
           container: containerRef.current,
           renderer: "svg",
           loop: false,
@@ -43,15 +43,16 @@ export default function LottieNavLogo({ className = "", autoplay = false, onComp
           path: "/lottie/eiman-estates.json",
           rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
         });
+        anim = a;
 
         // Lottie emits data_failed if the json can't be fetched/parsed.
-        anim.addEventListener("data_failed", failSafe);
+        a.addEventListener("data_failed", failSafe);
 
         if (autoplay) {
-          anim.addEventListener("DOMLoaded", () => {
+          a.addEventListener("DOMLoaded", () => {
             if (!destroyed) {
-              const originalDuration = anim.totalFrames / anim.frameRate;
-              anim.setSpeed(originalDuration / 4); // 4s playback
+              const originalDuration = a.totalFrames / a.frameRate;
+              a.setSpeed(originalDuration / 4); // 4s playback
               setReady(true);
 
               // Force journey to start exactly at 2 seconds
@@ -61,9 +62,9 @@ export default function LottieNavLogo({ className = "", autoplay = false, onComp
             }
           });
         } else {
-          anim.addEventListener("DOMLoaded", () => {
+          a.addEventListener("DOMLoaded", () => {
             // Freeze on final frame
-            anim.goToAndStop(anim.totalFrames - 1, true);
+            a.goToAndStop(a.totalFrames - 1, true);
             if (!destroyed) setReady(true);
           });
         }
