@@ -33,6 +33,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Dev only: lets phones on the local Wi-Fi open the dev server by this machine's LAN
+  // address (Next blocks dev assets from other origins). No effect on production builds.
+  allowedDevOrigins: ["192.168.68.115"],
   poweredByHeader: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
