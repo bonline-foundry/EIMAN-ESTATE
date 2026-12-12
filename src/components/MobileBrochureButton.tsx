@@ -26,15 +26,15 @@ function DocumentIcon() {
 }
 
 /**
- * Persistent "Brochure" pill, bottom-left, on mobile only (below md, where the
- * header's Brochure link is hidden). It replaces the Brochure entry in the menu,
- * keeping the site's main goal one tap away on every page. Styled to match the
- * floating music and social buttons on the right.
+ * "Brochure" pill, bottom-left, on mobile only (below md, where the header's Brochure
+ * link is hidden), and on the home page only: inner pages keep their bottom edge clear.
+ * Shown once the home intro has finished. Styled to match the floating music and
+ * social buttons on the right.
  */
 export default function MobileBrochureButton() {
   const pathname = usePathname();
   const { introDone } = useIntro();
-  const hidden = pathname === "/brochure" || (pathname === "/" && !introDone);
+  const hidden = pathname !== "/" || !introDone;
 
   return (
     <AnimatePresence>
