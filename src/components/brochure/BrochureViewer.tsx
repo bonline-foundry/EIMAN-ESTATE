@@ -293,7 +293,8 @@ export default function BrochureViewer() {
 
       {/* Top row */}
       <div className="flex w-full items-center justify-between gap-4 px-6 pt-9 lg:px-10">
-        {fullscreen ? <span /> : <BackToHomeLink />}
+        {/* Mobile: no Back link (the header logo goes home); invisible keeps the actions right-aligned. */}
+        {fullscreen ? <span /> : <BackToHomeLink className="max-md:invisible" />}
         {isMobile ? (
           <BrochureActions onOpenGrid={openGrid} />
         ) : (

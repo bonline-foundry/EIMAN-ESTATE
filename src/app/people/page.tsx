@@ -349,7 +349,7 @@ export default function PeoplePage() {
     <main className="relative bg-people-stage">
       {/* Same spot as the shared link on other inner pages (header gutter, 36px under the header),
           overlaid instead of in flow so the stage starts at the top of the page. */}
-      <BackToHomeLink className="absolute left-6 top-[106px] z-20 !text-white focus-visible:!outline-white lg:left-10 lg:top-[136px]" />
+      <BackToHomeLink className="absolute left-6 top-[106px] z-20 max-md:hidden !text-white focus-visible:!outline-white lg:left-10 lg:top-[136px]" />
       <WideStage reduce={reduce} spot={spot} />
       <FrameStage reduce={reduce} spot={spot} />
     </main>

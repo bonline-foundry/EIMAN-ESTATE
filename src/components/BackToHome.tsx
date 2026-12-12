@@ -57,7 +57,7 @@ export default function BackToHome() {
   if (OWN_LINK.has(pathname)) return null;
 
   return (
-    <div className="relative z-40 -mb-[70px] px-6 pt-[70px] lg:-mb-[100px] lg:px-10 lg:pt-[100px]">
+    <div className="relative z-40 -mb-[70px] px-6 pt-[70px] max-md:hidden lg:-mb-[100px] lg:px-10 lg:pt-[100px]">
       <div className="pt-9">
         <BackToHomeLink />
       </div>
