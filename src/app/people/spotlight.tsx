@@ -117,7 +117,10 @@ function loadHitMap(): Promise<HitMap> {
       ctx.drawImage(img, 0, 0);
       resolve({ data: ctx.getImageData(0, 0, canvas.width, canvas.height).data, w: canvas.width, h: canvas.height });
     };
-    img.onerror = () => reject(new Error("hit map failed to load"));
+    img.onerror = () => {
+      hitMapLoad = null; // let a later mount try again
+      reject(new Error("hit map failed to load"));
+    };
     img.src = HITMAP;
   });
   return hitMapLoad;
@@ -128,7 +131,10 @@ function personAt(map: HitMap, fx: number, fy: number): PersonId | null {
   if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return null;
   const x = Math.round(fx * (map.w - 1));
   const y = Math.round(fy * (map.h - 1));
-  const n = Math.round(map.data[(y * map.w + x) * 4] / 50);
+  const v = map.data[(y * map.w + x) * 4];
+  const n = Math.round(v / 50);
+  // Only exact label levels count; anything in between (a blended edge) is no one.
+  if (Math.abs(v - n * 50) > 10) return null;
   return PEOPLE[n - 1]?.id ?? null;
 }
 
@@ -491,8 +497,8 @@ function LeadDrawing({ phase }: { phase: Phase }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {SHAMIM_SIDES.map((d) => (
-          <motion.path key={d.slice(0, 24)} d={d} vectorEffect="non-scaling-stroke" strokeWidth={1.4} {...drawLine(on, t.strokeAt, sideFor)} />
+        {SHAMIM_SIDES.map((d, i) => (
+          <motion.path key={i} d={d} vectorEffect="non-scaling-stroke" strokeWidth={1.4} {...drawLine(on, t.strokeAt, sideFor)} />
         ))}
         {SHAMIM_CHAIR.map((l, i) => (
           <motion.path

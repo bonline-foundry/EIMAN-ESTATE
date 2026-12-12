@@ -48,6 +48,7 @@ export function PeopleCarousel({
   const [dir, setDir] = useState<1 | -1>(1);
   const [seenActive, setSeenActive] = useState(spot.active);
   const swipe = useRef({ x: 0, y: 0 });
+  const swiped = useRef(false);
 
   // A person tapped (or hovered) in the photo becomes the shown name. Adjusting state
   // during render, React's pattern for following a changing prop without an effect.
@@ -83,7 +84,14 @@ export function PeopleCarousel({
   };
   const onPointerUp = (e: ReactPointerEvent) => {
     const dx = e.clientX - swipe.current.x;
-    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(e.clientY - swipe.current.y)) step(dx < 0 ? 1 : -1);
+    if (
+      Math.abs(dx) > SWIPE_PX &&
+      Math.abs(dx) > Math.abs(e.clientY - swipe.current.y)
+    ) {
+      // A mouse drag ends with a click on the name; that click must not toggle the light.
+      swiped.current = true;
+      step(dx < 0 ? 1 : -1);
+    }
   };
 
   const slide = reduce ? 0 : 28;
@@ -98,11 +106,21 @@ export function PeopleCarousel({
       onKeyDown={onKeyDown}
       initial={false}
       animate={phase === "dark" ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
-      transition={phase === "reveal" ? { duration: 1.1, delay: TIMELINE.namesAt, ease: EASE } : { duration: 0 }}
+      transition={
+        phase === "reveal"
+          ? { duration: 1.1, delay: TIMELINE.namesAt, ease: EASE }
+          : { duration: 0 }
+      }
       className="relative z-10 mx-auto w-full max-w-[440px] shrink-0 px-5"
     >
       <div className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3">
-        <button type="button" aria-label="Previous person" disabled={!ready} onClick={() => step(-1)} className={ARROW}>
+        <button
+          type="button"
+          aria-label="Previous person"
+          disabled={!ready}
+          onClick={() => step(-1)}
+          className={ARROW}
+        >
           <Chevron dir="prev" />
         </button>
 
@@ -113,31 +131,48 @@ export function PeopleCarousel({
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
         >
-          <AnimatePresence initial={false} custom={dir}>
-            <motion.button
-              key={person.id}
-              type="button"
-              aria-pressed={lit}
-              disabled={!ready}
-              onClick={() => ready && spot.toggle(person.id)}
-              custom={dir}
-              initial={{ opacity: 0, x: dir * slide }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -dir * slide }}
-              transition={{ duration: reduce ? 0.15 : 0.45, ease: EASE }}
-              className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center bg-transparent p-0 text-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-velora-cream/70 disabled:cursor-default"
-            >
-              <span className="block font-sans text-[clamp(15px,4.3vw,19px)] font-bold uppercase leading-[1.25] tracking-[0.06em] text-velora-cream text-balance">
-                {person.name}
-              </span>
-              <span className="mt-1.5 block font-sans text-[clamp(10px,2.8vw,12px)] font-medium uppercase leading-none tracking-[0.2em] text-white/65">
-                {person.role}
-              </span>
-            </motion.button>
-          </AnimatePresence>
+          {/* One stable button, so keyboard focus survives paging; only its text slides. */}
+          <button
+            type="button"
+            aria-pressed={lit}
+            disabled={!ready}
+            onClick={() => {
+              if (swiped.current) {
+                swiped.current = false;
+                return;
+              }
+              if (ready) spot.toggle(person.id);
+            }}
+            className="absolute inset-0 cursor-pointer bg-transparent p-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-velora-cream/70 disabled:cursor-default"
+          >
+            <AnimatePresence initial={false} custom={dir}>
+              <motion.span
+                key={person.id}
+                custom={dir}
+                initial={{ opacity: 0, x: dir * slide }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -dir * slide }}
+                transition={{ duration: reduce ? 0.15 : 0.45, ease: EASE }}
+                className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+              >
+                <span className="block font-sans text-[clamp(15px,4.3vw,19px)] font-bold uppercase leading-[1.25] tracking-[0.06em] text-velora-cream text-balance">
+                  {person.name}
+                </span>
+                <span className="mt-1.5 block font-sans text-[clamp(10px,2.8vw,12px)] font-medium uppercase leading-none tracking-[0.2em] text-white/65">
+                  {person.role}
+                </span>
+              </motion.span>
+            </AnimatePresence>
+          </button>
         </div>
 
-        <button type="button" aria-label="Next person" disabled={!ready} onClick={() => step(1)} className={ARROW}>
+        <button
+          type="button"
+          aria-label="Next person"
+          disabled={!ready}
+          onClick={() => step(1)}
+          className={ARROW}
+        >
           <Chevron dir="next" />
         </button>
       </div>
@@ -156,7 +191,9 @@ export function PeopleCarousel({
             >
               <span
                 className={`block h-[5px] w-[5px] rounded-full transition-[background-color,transform] duration-300 ${
-                  i === index ? "scale-125 bg-velora-cream" : "bg-white/30 group-hover:bg-white/55"
+                  i === index
+                    ? "scale-125 bg-velora-cream"
+                    : "bg-white/30 group-hover:bg-white/55"
                 }`}
               />
             </button>
